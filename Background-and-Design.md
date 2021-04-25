@@ -1,0 +1,8 @@
+When the Pseudo Markets project was originally designed, the majority of code regarding trading, market data, account management, and tracking portfolio performance resided within the Unified API. In an effort to improve scalability, modularity, and reliability, these core features are being de-coupled from the Unified API into their own separate backend services. Market Data and Portfolio Performance have already been separated into their own Web APIs, whereas all trading logic is currently being moved to the Consolidated Trading Platform (CTP). 
+
+The Consolidated Trading Platform is a centralized Windows background service designed to handle all incoming orders from both Pseudo Markets and the PseudoXchange (yet to be released). It uses NetMQ to communicate and process orders to the legacy Relational Data Store (MS SQL Server) and the upcoming replacement Real-Time Data Store (Aerospike NoSQL). This approach allows Pseudo Markets applications to have shared, low-latency connectivity to the core trading functionality of the platform. 
+
+## Legacy Trade Posting and Transaction Processing
+The Relational Data Store currently backing all core account and trade data is on-track to be replaced by a faster, more capable Real Time Data Store powered by Aerospike NoSQL DB. While schema design and a migration strategy is being planned out, the CTP will support "legacy" trade posting and transaction processing into the current RDS environment. Even after the Real-time Data Store is live in production, legacy support will continue to facilitate RDS fallback, a use case for falling back to RDS in the event that the Real-time Data Store is unavailable. 
+
+## Real-Time Trade Posting and Transaction Processing
